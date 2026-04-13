@@ -139,6 +139,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: 6.36, y: 3.91, z: -17.65356}
   end: {x: 2.607, y: 3.91, z: -17.65356}
+  lever: {fileID: 0}
 --- !u!1001 &25912587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216,6 +217,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: 3.69, y: 2.469, z: -5.09}
   end: {x: 3.69, y: 2.469, z: -7.409}
+  lever: {fileID: 0}
 --- !u!1001 &122275776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -693,7 +695,7 @@ PrefabInstance:
       objectReference: {fileID: 1805917102}
     - target: {fileID: 4342048575227674717, guid: a15ace78686865844bfd6b27a8dd582c, type: 3}
       propertyPath: switchTime
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4342048575227674717, guid: a15ace78686865844bfd6b27a8dd582c, type: 3}
       propertyPath: leverHandle
@@ -857,6 +859,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: 6.91, y: 2.469, z: -5.14}
   end: {x: 6.119, y: 2.469, z: -7.514}
+  lever: {fileID: 0}
 --- !u!1001 &510154760
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2114,6 +2117,7 @@ MonoBehaviour:
   platformSpeed: 0.5
   start: {x: 7.701, y: 2.69, z: -9.72}
   end: {x: 7.701, y: 2.69, z: -12.06}
+  lever: {fileID: 0}
 --- !u!1001 &1130167094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2359,6 +2363,10 @@ PrefabInstance:
     - target: {fileID: 4026577292249022993, guid: 89e1bc162b405e147ac705e846aed70a, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4026577292249022993, guid: 89e1bc162b405e147ac705e846aed70a, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 4266514882272411409, guid: 89e1bc162b405e147ac705e846aed70a, type: 3}
       propertyPath: m_Layer
@@ -2908,6 +2916,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: 5.12, y: 2.469, z: -7.36}
   end: {x: 5.12, y: 2.469, z: -5.127}
+  lever: {fileID: 0}
 --- !u!1 &1470287156
 GameObject:
   m_ObjectHideFlags: 0
@@ -3525,6 +3534,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: 4.009, y: 0.6999999, z: -0.63}
   end: {x: 2.15, y: 0.6999999, z: -0.63}
+  lever: {fileID: 1639961021}
 --- !u!1001 &1767612703
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3735,6 +3745,7 @@ MonoBehaviour:
   platformSpeed: 1
   start: {x: -0.4267336, y: 1.675, z: -1.77}
   end: {x: -0.4267336, y: 1.675, z: -3.85}
+  lever: {fileID: 0}
 --- !u!1001 &1851581669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3812,6 +3823,7 @@ MonoBehaviour:
   platformSpeed: 0.5
   start: {x: 7.701, y: 2.69, z: -15.77}
   end: {x: 7.701, y: 2.69, z: -13.27}
+  lever: {fileID: 0}
 --- !u!1 &1935681058
 GameObject:
   m_ObjectHideFlags: 0
