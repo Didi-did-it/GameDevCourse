@@ -5,6 +5,8 @@ public class PlattformScript : MonoBehaviour
     [SerializeField] private float platformSpeed;
     [SerializeField] private Vector3 start;
     [SerializeField] private Vector3 end;
+    
+
 
     private Vector3 lastPosition;
     private Vector3 currentVelocity;

@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 
 public class SmoothLever : MonoBehaviour
 {
-    private bool on = false;
+
+    private bool on;
     private bool interpolating = false;
     private float currentInterpolationTime = 0.0f;
     private InputAction interactAction;
@@ -15,11 +16,14 @@ public class SmoothLever : MonoBehaviour
     [SerializeField]
     private Transform offPosition;
     [SerializeField]
-    private GameObject leverHandle;
+    private GameObject leverHandle; 
     private bool playerEntered = false;
+
+   
 
     void Start()
     {
+        on = false;
         this.interactAction = InputSystem.actions.FindAction("Interact");
         this.interactAction.Enable();
 

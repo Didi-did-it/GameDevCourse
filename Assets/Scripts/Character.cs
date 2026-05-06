@@ -6,7 +6,12 @@ using Vector3 = UnityEngine.Vector3;
 
 public class Character : MonoBehaviour
 {
-    
+    public FootstepParticles footstepScript;
+    private AudioSource footsteps;
+    private AudioSource jumping;
+
+    [SerializeField] private Animator animator;
+
     //Jump
     private bool isJumping = false;
     private float jumpCooldownTimer;
@@ -34,10 +39,14 @@ public class Character : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        this.animator = this.GetComponent<Animator>();
         controller = GetComponent<CharacterController>();
         moveAction = InputSystem.actions.FindAction("Move");
         jumpAction = InputSystem.actions.FindAction("Jump");
         this.jumpCooldownTimer = 0.0f;
+        AudioSource[] audioSources = this.GetComponents<AudioSource>();
+        this.footsteps = audioSources[0];
+        this.jumping = audioSources[1];
         
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -48,7 +57,7 @@ public class Character : MonoBehaviour
     private void FixedUpdate()
     {
         this.HandleJumping();
-        
+
         var inputMovement = moveAction.ReadValue<Vector2>();
         var inputForwardDirection = this.cameraTransform.forward;
         var inputRightDirection = this.cameraTransform.right;
@@ -57,6 +66,9 @@ public class Character : MonoBehaviour
         inputForwardDirection.y = 0.0f;
         inputForwardDirection.Normalize();
         inputRightDirection.Normalize();
+
+        this.SetAnimationState(inputMovement);
+        this.SoundState(inputMovement);
 
         if (this.controller.isGrounded)
         {
@@ -90,10 +102,12 @@ public class Character : MonoBehaviour
         {
             this.jumpVelocity = Vector3.zero;
             this.isJumping = false;
+
         }
 
         if (this.controller.isGrounded && !this.isJumping && this.jumpAction.WasPressedThisFrame())
         {
+            this.jumping.PlayOneShot(this.jumping.clip);
             this.characterGravity = Vector3.zero;
             this.jumpVelocity = Vector3.zero;
             this.jumpVelocity.y = this.jumpSpeed;
@@ -128,6 +142,35 @@ public class Character : MonoBehaviour
                 controller.Move(platformVelocity * Time.fixedDeltaTime);
             }
         }
+    }
+
+    void SetAnimationState(Vector2 inputMovement)
+    {
+        this.animator.SetBool("isJumping", this.isJumping);
+        this.animator.SetBool("isRunning", inputMovement != Vector2.zero);
+        this.animator.SetFloat("movementForward", inputMovement.magnitude);
+    }
+
+    void SoundState(Vector2 inputMovement) 
+    {
+        if (inputMovement != Vector2.zero && !this.footsteps.isPlaying && controller.isGrounded)
+        {
+            this.footsteps.PlayOneShot(footsteps.clip);
+            this.footstepScript.PlayFootstep();
+        }
+        
+
+
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+
+    {
+        if (hit.normal.y < 0.7f) return;
+        
+        Flatten flatten = hit.collider.GetComponentInParent<Flatten>();
+        if (flatten != null) flatten.Animate();
+        
     }
 
 }
