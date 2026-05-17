@@ -2,18 +2,21 @@ using UnityEngine;
 
 public class Death : MonoBehaviour
 {
-    [SerializeField] private Transform respawnPoint;
+    [SerializeField] private GameObject character;
+    [SerializeField] private Character script;
+
+
 
     private void OnTriggerEnter(Collider other)
     {
-        var character = other.gameObject.GetComponent<CharacterController>();
-        Respawn(character);
+        if (other.CompareTag("Player")) {
+            Respawn();
+        }
     }
 
-    private void Respawn(CharacterController character)
+    private void Respawn()
     {
-        character.enabled = false;
-        character.transform.position = respawnPoint.position;
-        character.enabled = true;
+        script.SetCurrentHealth(0);
+       
     }
 }

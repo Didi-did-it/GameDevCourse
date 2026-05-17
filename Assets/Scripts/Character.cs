@@ -34,11 +34,14 @@ public class Character : MonoBehaviour
     //Gravity
     [SerializeField] private float gravity;
     private Vector3 characterGravity;
-    
-    
+
+    [SerializeField] private float maxHealth = 100.0f;
+    private float currentHealth;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        this.currentHealth = this.maxHealth;
         this.animator = this.GetComponent<Animator>();
         controller = GetComponent<CharacterController>();
         moveAction = InputSystem.actions.FindAction("Move");
@@ -53,9 +56,20 @@ public class Character : MonoBehaviour
         
     }
 
+    public float GetCurrentHealth() => this.currentHealth;
+    public float GetMaxHealth() => this.maxHealth;
+
+    public void SetCurrentHealth(float newHealth) { this.currentHealth = newHealth; }
 
     private void FixedUpdate()
     {
+        if (currentHealth <= 0) {
+            Cursor.lockState= CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
+            
+
         this.HandleJumping();
 
         var inputMovement = moveAction.ReadValue<Vector2>();
@@ -171,6 +185,12 @@ public class Character : MonoBehaviour
         Flatten flatten = hit.collider.GetComponentInParent<Flatten>();
         if (flatten != null) flatten.Animate();
         
+    }
+
+    public void InflictDamage(float amount)
+    {
+        this.currentHealth -= amount;
+        this.currentHealth = Mathf.Clamp(this.currentHealth, 0.0f, this.maxHealth);
     }
 
 }
